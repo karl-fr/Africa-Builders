@@ -1,0 +1,17 @@
+# Données propres à chaque poste : comptes (base SQLite), jamais dans le dépôt
+donnees/
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+nohup.out
+*.log
+# Morceaux d'exemple (enregistrements des artistes) : à copier à la main
+morceaux/*.mp3
+morceaux/*.wav
+morceaux/liste.json
+
+# Présentations : non versionnées ici
+*.pptx
+__pycache__/
+artistes.json

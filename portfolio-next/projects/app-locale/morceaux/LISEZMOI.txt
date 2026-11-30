@@ -1,0 +1,4 @@
+Mettez ici les morceaux d'exemple (fichiers .mp3) pour la démonstration et la radio simulée,
+puis créez le fichier liste.json avec leurs noms, par exemple :
+["Aliexpress.mp3", "Ops.mp3"]
+Ces fichiers ne sont pas dans le dépôt GitHub : ce sont des enregistrements d'artistes.

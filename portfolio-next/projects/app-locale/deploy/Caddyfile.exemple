@@ -1,0 +1,9 @@
+# Reverse proxy HTTPS avec Caddy (certificat automatique). Remplacez le nom de domaine.
+# TraceSon écoute seulement sur 127.0.0.1 ; Caddy est le seul point d'entrée depuis internet.
+# Lancez TraceSon avec TRACESON_PROXY=1 pour que le journal et la limite d'essais voient la vraie adresse.
+traceson.exemple.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:8765 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

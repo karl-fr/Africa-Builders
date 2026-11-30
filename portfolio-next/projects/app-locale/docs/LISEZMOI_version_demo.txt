@@ -1,0 +1,465 @@
+TraceSon : application locale (hors ligne)
+
+LANCER
+  Option 1 (conseillée) : exécuter ./lancer.sh puis ouvrir http://127.0.0.1:8765
+    Le micro fonctionne à cette adresse, et le chargement des 9 morceaux d'exemple aussi.
+  Option 2 : double-cliquer sur index.html (le micro peut être refusé, et le chargement des exemples ne marche pas :
+    dans ce cas, déposer les fichiers du dossier morceaux/).
+  Navigateur conseillé : Chrome, Chromium ou Edge récent. Aucune connexion internet n'est utilisée
+  (les polices sont dans le dossier polices/).
+
+LE POSTE DE TRAVAIL (pour un agent de l'organisme de gestion)
+  DEUX ESPACES
+  Le site de présentation (page d'ouverture) : en-tête avec deux menus déroulants (Découvrir : Fonctionnalités,
+    Pour commencer, Espace agent ; Comprendre : Doublons et versions, Écoute des diffusions) et Questions ; sur
+    téléphone, un seul menu déroulant "Menu". Les menus s'ouvrent au survol ou au clic et se ferment avec Échap ; bandeau, chiffres clés, les cinq écrans de l'espace agent, questions fréquentes
+    et pied de page. Pas de menu latéral. Le lien "Charger des données d'exemple" est dans le pied de page.
+  L'espace agent (bouton "Ouvrir le Dashboard") : menu à gauche Dashboard, Nouveau dépôt, Artistes, Catalogue,
+    Surveillance. Un clic sur le logo TraceSon, en haut du menu comme dans l'en-tête du site, ramène à la page
+    d'accueil pour tout le monde.
+  Dashboard (accueil de l'espace agent) : salutation et date, recherche d'un artiste ou d'une œuvre (la touche / y mène),
+    quatre raccourcis avec leurs compteurs, "Premiers pas" (cinq étapes cochées automatiquement), chiffres clés,
+    "À traiter", "Activité récente" (dépôts et modifications) et dernière surveillance. "Démonstration et bon à
+    savoir" est repliable en bas de page : il charge les artistes fictifs ou les efface.
+  Nouveau dépôt (quand un artiste vient s'enregistrer avec son catalogue), en 4 étapes :
+    1. Artiste : nouvel artiste (nom de scène obligatoire ; nom civil, téléphone, pièce présentée, numéro, ville)
+       ou artiste déjà enregistré.
+    2. Œuvres : glisser les fichiers audio (plusieurs à la fois). Le titre se corrige sur place.
+    3. Contrôle d'antériorité : chaque œuvre est comparée à toutes celles déjà déposées. En cas de ressemblance,
+       choisir : garder et marquer "À vérifier", garder (les deux œuvres sont différentes), ou retirer.
+    4. Droits et récépissé : renseigner les droits œuvre par œuvre (bouton qui ouvre la fiche), ou utiliser les
+       raccourcis "artiste seul auteur-compositeur et interprète" et "valider les dossiers complets".
+       "Terminer le dépôt" produit un récépissé imprimable : référence, artiste, œuvres, empreinte du fichier
+       (SHA-256), situation de chaque dossier, signatures. Cette référence est interne à TraceSon, elle ne vaut
+       pas enregistrement officiel.
+  Ressemblances (doublons et versions) : un seul écran de décision, utilisé à l'étape 3 d'un dépôt, dans le
+    panneau "ressemblances à examiner" du catalogue et sur l'alerte du tableau de bord. Chaque cas affiche les deux
+    enregistrements côte à côte avec un bouton lecture, une phrase d'explication et les choix :
+       - même enregistrement, même artiste : "Retirer la copie" (on garde la plus complète) ou "Garder les deux" ;
+       - même enregistrement, artistes différents : garder celui de l'un ou de l'autre, ou "Litige : garder les
+         deux, dossiers gelés" (statut Contesté, les deux restent hors de toute répartition) ;
+       - titres presque identiques ou concordance partielle : "Autre version de la même œuvre" (avec le type) ou
+         "Œuvres différentes" (la question ne se repose plus).
+    "Appliquer les choix évidents" traite d'un coup les copies d'un même artiste et les titres identiques, après
+    confirmation. Toute suppression demande une confirmation. Ne pas trancher est permis : l'œuvre reste "À vérifier".
+    Un même artiste ne peut pas déposer deux fois le même fichier, même renommé. Les morceaux d'exemple ne se
+    chargent qu'une fois. À l'étape 1 du dépôt, la touche Entrée passe à l'étape suivante.
+  Versions : une œuvre peut avoir plusieurs enregistrements (original, remix, live, reprise, acoustique). Chacun
+    reste un enregistrement distinct pour la détection, mais ils sont reliés par un identifiant d'œuvre commun.
+    Le catalogue propose des liens quand deux titres sont identiques à la mention de version près ("Ops" et
+    "Ops - Live"), ou quand deux enregistrements sont partiellement concordants. L'agent répond "Même œuvre :
+    relier" ou "Œuvres différentes". On peut aussi relier à la main depuis la fiche, ou à l'étape 3 d'un dépôt.
+    Une version peut reprendre les crédits d'œuvre (compositeur, parolier) de l'original ; ses blocs
+    enregistrement et droits voisins restent propres. Le compte du catalogue affiche les œuvres puis les
+    enregistrements. Le moteur ne reconnaît pas une version réenregistrée à partir du son seul.
+  Artistes : une grille d'artistes (photo ou avatar coloré, recherche). Un clic sur un artiste ouvre sa page, façon
+    lecteur de musique :
+       - grand bandeau avec la photo (ou un dégradé aux initiales), le nom, les compteurs et un gros bouton lecture
+         qui joue toutes ses œuvres à la suite (la suivante démarre toute seule) ;
+       - liste des œuvres numérotées avec pochette en forme d'onde, état du dossier et durée ; le numéro devient un
+         bouton lecture au survol, l'œuvre qui joue affiche un égaliseur ; un clic sur la ligne ouvre la fiche ;
+       - dépôts présentés comme des albums (mosaïque, référence, date) ; un clic imprime le récépissé ;
+       - "À propos" : les informations du dossier sont en LECTURE SEULE. Le bouton Modifier ouvre un formulaire avec
+         Enregistrer et Annuler. Le téléphone et le numéro de pièce d'identité sont dans un menu déroulant
+         "Coordonnées et pièce d'identité", replié et masqué ; "Afficher les informations" les montre, et chaque
+         affichage est noté dans l'historique du dossier ;
+       - "Historique du dossier" : chaque modification est datée (téléphone et numéro de pièce : seule la mention
+         "modifié" est gardée, pas les valeurs) ;
+       - menu Plus : ajouter, changer ou retirer la photo, supprimer l'artiste (avec confirmation).
+    La photo est choisie sur l'ordinateur, réduite à 1 100 pixels et gardée dans le navigateur, nulle part ailleurs.
+    N'ajouter que des photos dont on a le droit de se servir, avec l'accord de la personne.
+  Catalogue : toutes les œuvres, recherche par titre ou artiste, filtres Toutes, À compléter, Prêtes, À vérifier.
+    Cliquer sur une œuvre ouvre sa fiche :
+       - artiste ; statut du dossier (Brouillon, À vérifier, Incomplet, Validé, Contesté, Archivé) ;
+       - contrôle d'antériorité : résultat, œuvre ressemblante, bouton pour lever la ressemblance ou relancer ;
+       - trois blocs de droits suivis séparément, chacun avec son total : Œuvre (composition, paroles),
+         Enregistrement (master), Droits voisins (interprètes). Un bloc utilisé doit totaliser 100 % ;
+       - pour chaque contributeur : nom, rôle, part en % et pièce justificative ;
+       - historique : chaque modification garde l'ancienne valeur.
+    Les données sont gardées dans le navigateur, sur cet ordinateur. Export des crédits en CSV, et import de
+    crédits en CSV ou TXT (plusieurs fichiers possibles, séparateur reconnu automatiquement) dans "Plus d'actions"
+    ou à l'étape 4 d'un dépôt. Colonnes : titre, nom, role, bloc, part, piece, annee, identifiant, statut
+    (modèles : credits_a_remplir.csv et credits_a_remplir.txt).
+  Surveillance : choisir un ou plusieurs fichiers (radio ou télévision enregistrée, lieu public), le micro ou
+    une radio simulée, puis "Analyser". Avec plusieurs fichiers, chacun est analysé à son tour et les résultats
+    sont réunis dans un seul tableau (la colonne Morceau indique le fichier d'origine). Les œuvres détectées sont posées sur la forme d'onde ; cliquer sur une ligne écoute
+    le passage. La coche confirme une détection, la croix la rejette (une détection rejetée est écartée de la
+    répartition). Le CSV du rapport contient l'identifiant d'événement, la source, la confiance, le seuil, la
+    version du moteur et le statut de revue.
+  Répartition : à partir des diffusions non rejetées et des droits, calcule une proposition de répartition
+    d'une enveloppe FICTIVE. Le calcul se met à jour quand on change un paramètre.
+       - Seuls les dossiers au statut Validé, sans ressemblance à vérifier et dont chaque bloc fait 100 %,
+         reçoivent un montant. Les autres restent en attente et ne sont pas redistribués.
+       - Les règles (partage entre les œuvres, part pour l'enregistrement) sont des paramètres de
+         DEMONSTRATION. Dans la réalité, c'est l'organisme de gestion collective qui les fournit.
+       - Ce n'est pas un barème du BUBEDRA. Aucun paiement. Les statuts Collecté, Validé et Payé ne sont
+         pas simulés.
+       - Les œuvres bloquées sont listées à part, avec la raison et un bouton "Ouvrir la fiche".
+       - Le bordereau se télécharge en CSV, avec la mention de simulation sur chaque ligne.
+  Fiabilité : test rapide et batterie de tests. TraceSon fabrique des enregistrements dégradés à partir du
+    catalogue et les reconnaît. Les œuvres signalées comme ressemblantes en sont exclues.
+  Le bouton rond en bas du menu bascule entre thème clair et thème sombre.
+
+CONTROLE D'ANTERIORITE : CE QUE C'EST
+  TraceSon compare les enregistrements eux-mêmes, avec la même méthode d'empreinte que la détection. Mesuré sur
+  les 9 morceaux d'exemple : deux morceaux différents obtiennent au plus 9 points de concordance ; un même
+  morceau en obtient plus de 9 800, et un extrait de 30 secondes plus de 1 000. Le seuil de signalement est
+  fixé à 30. Un deuxième dépôt du même fichier (par un autre artiste, par exemple) est donc signalé.
+  Limites : ce n'est pas un détecteur de plagiat de mélodie ni de reprise réenregistrée, et la mesure n'a été
+  faite que sur 9 morceaux. Une ressemblance signalée appelle une vérification par l'agent, pas une décision.
+
+ASPECT ET PHOTOS
+  L'habillage suit la direction visuelle du flyer : fond indigo de nuit, néons cyan, magenta et bleu, trame de
+  points, titres à décalage coloré, étiquettes violettes, vert comme couleur principale. Le thème sombre est le
+  thème par défaut ; le bouton rond du menu bascule vers le thème clair (le choix est mémorisé).
+  Une seule photo est utilisée, pour le bandeau de l'accueil : images/dj.jpg (libre de droits, Wikimedia Commons,
+  CC BY-SA 4.0, recadrée et teintée). Son auteur et sa licence sont dans images/credits.json et dans "Crédits
+  photos" en bas de la page d'accueil : à conserver si la photo est réutilisée. Pour la remplacer par une photo du
+  hackathon ou d'un artiste, remplacer dj.jpg (même nom) et mettre à jour les crédits.
+
+AFFICHAGE SELON L'ECRAN
+  Ordinateur (1100 px et plus) : menu latéral complet. Tablette (700 à 1099 px) : le menu devient un rail d'icônes
+  (le nom de chaque écran apparaît en infobulle). Téléphone (moins de 700 px) : barre fine en haut et barre d'onglets
+  en bas (Dashboard, Dépôt, Artistes, Catalogue, Écoute) ; les raccourcis et chiffres passent sur deux colonnes,
+  les lignes de crédits de la fiche s'empilent et la barre du bas se masque quand une fiche est ouverte.
+  La page ne bouge plus quand une barre de défilement apparaît. Dans Surveillance, une zone permet de glisser-déposer
+  les enregistrements.
+
+MOUVEMENT
+  L'accueil a une vague sonore animée, un titre qui arrive mot à mot et des blocs qui apparaissent au défilement ;
+  les écrans glissent à l'ouverture, les chiffres du tableau de bord comptent jusqu'à leur valeur, le logo bat
+  plus vite quand un son joue et le bouton lecture devient un égaliseur. Si le système demande moins de
+  mouvement (réglage d'accessibilité), tout est désactivé et l'affichage est statique.
+
+POINTS A CONNAITRE
+  - En ouvrant index.html directement, le catalogue reste dans le navigateur. Avec ./lancer.sh, les artistes,
+    œuvres, droits et documents sont partagés via le serveur entre les appareils connectés. À la première
+    connexion d'un navigateur déjà utilisé, ses données locales absentes du serveur sont ajoutées ; si un même
+    identifiant existe déjà, la copie du serveur est conservée.
+  - Les appareils ne reçoivent pas les modifications en direct : rechargez la page pour voir les changements
+    d'un autre agent. Si deux agents modifient le même élément en même temps, TraceSon refuse la seconde écriture
+    et demande un rechargement pour éviter d'écraser silencieusement la première.
+  - Dans Catalogue > Plus d'actions, un administrateur peut télécharger une sauvegarde JSON ou restaurer un fichier.
+    La restauration remplace les données de ce navigateur. La sauvegarde contient les dossiers artistes (y compris
+    téléphone et NPI), les œuvres, l'historique et les documents de traçabilité ; elle ne contient ni comptes ni
+    fichiers audio originaux. Gardez-la dans un endroit protégé et vérifiez régulièrement qu'elle est lisible.
+  - L'analyse tolérante aux vitesses est plus lente : un enregistrement de 4 minutes a pris environ 28 secondes
+    lors de nos essais. Un enregistrement de 13 minutes demandera davantage.
+  - Les dégradations des tests sont simulées dans le navigateur : ce ne sont pas de vrais enregistrements de
+    maquis, et les résultats diffèrent de ceux mesurés sur Kaggle.
+  - Une reprise ou une version live est vue comme un autre morceau.
+  - Un morceau est limité à 25 minutes.
+  - Il n'y a pas de comptes ni de droits d'accès : quiconque ouvre l'application sur cet ordinateur voit et
+    modifie tout. La vérification de la pièce d'identité est une saisie à la main, sans contrôle automatique.
+
+CE QUI A ETE VERIFIE
+  Test automatique dans Chrome sans fenêtre (6 novembre 2026) : démonstration avec 3 artistes fictifs, dépôt
+  complet d'un artiste en 4 étapes, redépôt des 9 mêmes morceaux par un autre artiste (les 9 sont signalés),
+  décision groupée, annulation d'un dépôt, simulation de surveillance (9 sur 9 retrouvés, 0 fausse détection),
+  répartition, persistance après rechargement, impression du récépissé en PDF, affichage téléphone.
+  Aucune erreur JavaScript.
+  Non vérifié : le micro et l'écoute au haut-parleur.
+  Limite : les résultats de surveillance ne sont pas conservés après un rechargement de la page (le catalogue et
+  les droits, si).
+
+IMPORT DES CREDITS
+  credits_a_remplir.csv (à remplir, voir credits_A_LIRE.txt) s'importe via Catalogue > Plus d'actions (credits_a_remplir.txt aussi).
+  Attention : l'import remplace les crédits des morceaux dont le titre figure dans le fichier.
+
+------------------------------------------------------------
+SIMPLIFICATION, NPI, DEPOT ET LECTURE DE DOCUMENTS
+------------------------------------------------------------
+- "Nouveau dépôt" demande d'abord : nouvel artiste, ou artiste déjà enregistré
+  (liste avec recherche). Si aucune ressemblance n'est trouvée, l'étape de
+  contrôle est sautée.
+- Pièce d'identité : seul le NPI est demandé (facultatif, chiffres uniquement : le nombre exact de chiffres du NPI n'est pas vérifié). Le
+  choix du type de pièce est supprimé.
+- Erreurs de saisie : chaque champ mal rempli affiche un message précis sous le
+  champ (nom de scène vide, téléphone non numérique, NPI de mauvaise longueur,
+  artiste déjà existant, fichier qui n'est pas de l'audio...).
+- Droits : "Importer un document" accepte PDF, photo (JPG, PNG), CSV et TXT.
+  Un PDF qui contient du texte est lu directement. Un PDF scanné ou une photo
+  passe par la lecture optique (OCR, en français, sans connexion).
+  Les lignes reconnues (titre, nom, rôle, part) s'affichent dans une fenêtre :
+  l'agent corrige, ajoute ou retire des lignes avant d'appliquer.
+  Les crédits sont ajoutés (ou remplacent les anciens si la case est cochée).
+  Les crédits lus restent à l'état "À vérifier".
+- Limite : un titre du document qui ne correspond à aucun fichier audio du
+  catalogue n'est pas créé (une œuvre sans son ne peut pas être reconnue).
+  Il faut d'abord ajouter le fichier audio.
+- Dossier lib/ : outils de lecture (pdf.js 3.11.174 et tesseract.js 5.1.1,
+  licence Apache-2.0, avec les données de langue française). À garder à côté de
+  index.html. Ouvrir l'application avec lancer.sh (pas en double-cliquant).
+
+------------------------------------------------------------
+RETOUR ARRIERE, RÉPARTITION RETIRÉE, PLEINE LARGEUR
+------------------------------------------------------------
+- Dépôt : les étapes déjà passées sont cliquables dans la barre du haut, et
+  chaque étape a un bouton "Retour". À l'étape 1, on revoit l'artiste choisi.
+  Si de nouvelles œuvres sont ajoutées après coup, le contrôle est refait.
+- Répartition : l'écran, le calcul et le bordereau sont retirés. "Prêt pour la
+  répartition" devient "Dossier complet".
+- Mise en page : le contenu occupe toute la largeur disponible (plus de colonne
+  centrée), sur le site comme dans l'espace agent. Les grilles s'adaptent.
+- Téléphone : en-tête du site avec un bouton menu (≡) qui contient aussi le
+  choix du thème.
+
+------------------------------------------------------------
+THEME CLAIR PAR DEFAUT
+------------------------------------------------------------
+- L'application s'ouvre en thème clair. Le thème sombre (néon) reste disponible
+  avec le bouton soleil ; le choix est mémorisé dans le navigateur.
+- En thème clair, le bandeau d'accueil, la bannière de l'artiste et le bandeau
+  final gardent leur fond sombre avec photo, pour le contraste.
+
+------------------------------------------------------------
+TRAÇABILITÉ : REGISTRE DES DIFFUSIONS ET PDF MENSUELS
+------------------------------------------------------------
+- Chaque enregistrement analysé dans "Surveillance" s'ajoute tout seul au
+  document en cours (écran "Traçabilité"). La radio simulée n'y est pas ajoutée.
+- Analyser de nouveau le même enregistrement met la ligne à jour et garde les
+  décisions déjà prises (confirmé, rejeté).
+- Les détections rejetées sont exclues. Les autres sont "confirmées" ou "non
+  vérifiées" selon la décision de l'agent.
+- Pour chaque surveillance, on peut préciser la station et la date de
+  diffusion (elles ne sont pas déduites du son).
+- PDF : du document (une section par œuvre : artiste, diffusions, durée cumulée, détail),
+  d'une œuvre (tous les documents), d'un artiste (page de l'artiste, tous les
+  documents). Export CSV du document aussi.
+- "Clôturer ce mois" : le PDF du document est téléchargé, le document est figé
+  et un nouveau document est ouvert pour reprendre la surveillance. Les
+  documents clôturés restent dans la liste, avec leur PDF et leur CSV.
+- Les données sont dans le navigateur de cet ordinateur : télécharger les PDF
+  chaque mois est la vraie sauvegarde.
+- Dossier lib/pdfgen/ : jsPDF 2.5.1 et jspdf-autotable 3.8.2 (licence MIT).
+
+------------------------------------------------------------
+PASSE DE DESIGN « APPLE » (réglages de sensation et d'accessibilité)
+------------------------------------------------------------
+- Appui : tous les boutons, entrées de menu, cartes et pastilles réagissent dès
+  l'appui (réduction à 97 %), relâchement rapide.
+- Entrées courtes (0,2 s) pour les changements d'écran et d'étape. Plus de
+  rebond sur les pastilles de réussite. Le bouton d'action de l'accueil
+  apparaît en moins d'une seconde.
+- Menus, tiroir et fenêtre de vérification : ils sortent de leur bouton, avec
+  un flou de matière ; le tiroir suit la même courbe à l'aller et au retour.
+- Barre du haut translucide (flou et saturation), bord adouci.
+- Mouvement réduit : fondu doux au lieu des déplacements, plus de boucles.
+  Transparence réduite : fonds pleins. Contraste renforcé : bordures marquées.
+- Téléphone : champs à 16 px (pas de zoom automatique sur iPhone), hauteurs en
+  dvh, zones sûres (encoche), pas de flash au toucher.
+
+------------------------------------------------------------
+MESURES DE FIABILITÉ REFAITES (6 novembre 2026)
+------------------------------------------------------------
+Voir ../benchmark/README.md (scripts et résultats bruts inclus).
+- 12 conditions simulées, 54 requêtes chacune, 9 morceaux : le bon morceau est
+  retrouvé 536 fois sur 540 dans les 10 conditions à un seul morceau, sans
+  jamais de mauvais morceau. Les 4 ratés sont des extraits de 5 s très dégradés.
+- Deux morceaux joués ensemble : les deux sont retrouvés dans 46 à 52 cas sur
+  54 selon l'écart de volume.
+- Fausses détections : 0 sur 216 requêtes avec un morceau absent, et 0 sur
+  54 minutes de 15 vraies radios (score maximal 7, seuil 8 : marge mince).
+- Taille : temps de requête stable (environ 60 ms) jusqu'à 63 morceaux ; la
+  mémoire monte d'environ 2,6 Mo par morceau, donc au-delà de quelques
+  centaines de morceaux il faut un serveur.
+- Limites : 9 morceaux de mise au point, dégradations simulées, pas de vrai
+  micro, pas de reprises.
+- NPI : le nombre de chiffres n'est plus contrôlé (je n'ai pas trouvé de
+  source officielle) ; seuls les chiffres sont acceptés.
+
+------------------------------------------------------------
+COMPTES ET ATTRIBUTION DES ACTIONS
+------------------------------------------------------------
+- Le site public (accueil) reste ouvert à tous. L'espace agent demande un
+  compte. Au premier lancement, l'écran propose de créer le compte
+  administrateur (nom et mot de passe de 8 caractères au moins).
+- Rôles : Administrateur (gère les comptes, clôture le mois) et Agent (dépôt,
+  droits, surveillance, PDF). Un administrateur crée les agents avec un mot de
+  passe temporaire que la personne doit changer à sa première connexion, peut
+  réinitialiser un mot de passe, changer un rôle ou désactiver un compte (il
+  faut toujours garder un administrateur actif). Une réinitialisation déconnecte
+  l'agent de ses autres appareils ; il devra utiliser le nouveau mot de passe
+  temporaire. Avec le serveur, les autres fonctions restent bloquées jusqu'à
+  ce changement. Pour votre propre compte, utilisez « Changer mon mot de passe ».
+- Les mots de passe ne sont pas gardés en clair : empreinte PBKDF2 SHA-256
+  (150 000 tours, sel aléatoire). Avec le serveur, cinq tentatives incorrectes
+  bloquent les nouvelles connexions depuis cette adresse pendant 30 secondes,
+  sans bloquer le compte des autres agents. La session se verrouille après
+  15 minutes sans activité, ou avec "Verrouiller la session".
+- Chaque modification (œuvre, artiste), dépôt, surveillance et clôture de mois
+  garde le nom de son auteur. Il apparaît dans les historiques, le récépissé et
+  les PDF ("Édité par").
+- Si la page est ouverte directement comme un fichier, sans serveur, les comptes
+  et données restent dans le navigateur de cet ordinateur. Ils ne protègent pas
+  les données contre quelqu'un qui contrôle la machine. Avec `lancer.sh` ou
+  `telephone.sh`, les comptes et données métier sont dans la base SQLite du
+  serveur et partagés entre les appareils.
+- Mot de passe administrateur oublié avec le serveur : arrêtez TraceSon puis
+  lancez `python3 outils/recuperer_admin.py "Nom de l'administrateur"`.
+  Ajoutez `--port 8766` si le serveur utilise un autre port. L'outil conserve
+  une sauvegarde, puis impose un nouveau choix de mot de passe à la connexion.
+  Sans le serveur (page ouverte comme fichier), un autre administrateur peut
+  réinitialiser le compte ; protégez aussi les données du navigateur.
+- Les données d'avant cette version restent, sans nom d'auteur.
+
+------------------------------------------------------------
+LIEN POUR OUVRIR TRACESON SUR UN TÉLÉPHONE (telephone.sh)
+------------------------------------------------------------
+- ./telephone.sh crée un lien https temporaire avec un tunnel Cloudflare
+  « rapide » (outil officiel cloudflared, sans compte ni carte), protégé par un
+  code d'accès affiché dans le terminal (mot de passe ; nom d'utilisateur libre).
+  cloudflared est téléchargé s'il manque. Ctrl+C coupe le lien.
+- En https, le micro du téléphone est autorisé : utile pour tester la
+  reconnaissance avec un vrai haut-parleur.
+- LIMITES : le lien change à chaque lancement, et les données du navigateur
+  sont liées à l'adresse. Le téléphone repart donc d'un catalogue vide (utiliser
+  "Charger la démonstration"). Ce n'est PAS un serveur partagé : les comptes, le
+  catalogue et la traçabilité du téléphone ne sont pas ceux de l'ordinateur.
+  Le PC doit rester allumé et connecté. Certains réseaux bloquent les tunnels.
+- Le serveur ne demande de code qu'aux visites qui passent par Cloudflare : sur
+  l'ordinateur lui-même, l'adresse http://127.0.0.1:8765 reste sans code.
+
+
+COMPTES DANS UNE BASE DE DONNEES (serveur.py)
+---------------------------------------------
+Quand TraceSon est ouvert par lancer.sh (ou telephone.sh), les comptes sont dans une base SQLite :
+donnees/traceson.db (créée au premier lancement, rien à installer). Conséquences :
+- les mêmes comptes valent sur l'ordinateur et sur le téléphone ;
+- la connexion et les mots de passe sont vérifiés par le serveur (mots de passe brouillés, jamais envoyés au navigateur) ;
+- 5 mauvais essais bloquent les nouvelles connexions depuis cette adresse pendant 30 secondes, sans bloquer le compte des autres agents ; on ne peut pas retirer le dernier administrateur ;
+- la base et le code du serveur ne peuvent pas être téléchargés depuis le navigateur.
+Le serveur conserve les échantillons audio décodés nécessaires à la reconnaissance, dans donnees/traceson.db, avec
+les empreintes et les dossiers. Le fichier audio d'origine (MP3, AAC, etc.) n'est pas conservé tel quel. La base
+peut donc grossir avec le nombre et la durée des morceaux : copiez-la et ses sauvegardes sur un autre support.
+La sauvegarde JSON de Catalogue > Plus d'actions concerne les données métier du navigateur et ne sauvegarde pas
+la base des comptes ; pour une sauvegarde complète du serveur, copiez donnees/traceson.db ou une copie de
+donnees/sauvegardes/.
+Si la page est ouverte directement comme un fichier (sans serveur), les comptes et données restent locaux au navigateur.
+Le serveur crée aussi une copie SQLite contrôlée au démarrage, puis chaque jour et à l'arrêt propre. Ces opérations
+mettent à jour la même copie quotidienne; les 30 dernières dates sont conservées dans donnees/sauvegardes/ avec des
+droits d'accès restreints. Il faut 100 Mo d'espace libre en plus de la taille de la base pour créer une sauvegarde.
+Copiez ce dossier sur un autre support pour vous protéger d'une panne ou d'un vol de l'ordinateur ; une sauvegarde
+locale seule ne suffit pas.
+Pour restaurer une copie : arrêtez TraceSon, puis lancez python3 outils/restaurer_base.py donnees/sauvegardes/NOM_DU_FICHIER.db.
+Le script vérifie la sauvegarde et garde une copie de la base remplacée.
+Si l'unique administrateur a oublié son mot de passe, arrêtez TraceSon puis lancez
+`python3 outils/recuperer_admin.py "Nom de l'administrateur"` (ajoutez `--port` si besoin).
+La commande sauvegarde la base avant de réinitialiser le compte et impose un nouveau mot de passe.
+Avec le serveur, les numéros de téléphone et NPI ne sont pas renvoyés avec le catalogue courant : ils sont chargés
+au clic sur « Afficher les informations » et chaque consultation est enregistrée dans la base. Un administrateur
+peut consulter ces accès dans l'historique du dossier artiste.
+
+TELEPHONE ET ACCUEIL
+--------------------
+- Sur téléphone, la barre du haut est fine, les onglets sont en bas, les fenêtres montent du bas comme une feuille.
+- L'onde de l'accueil a été retirée. L'accueil garde deux halos lents, une photo qui respire et une pastille d'onglet qui glisse.
+- Le changement de thème part du bouton en cercle (navigateurs récents). Tout est coupé si le système demande moins d'animations.
+
+ECOUTE EN DIRECT (SIMULATION)
+-----------------------------
+Surveillance > "Écoute en direct (simulation)", ou Dashboard > "Lancer la démo en direct"
+(ce dernier charge d'abord la démonstration si besoin, puis lance l'écoute).
+- Trois diffuseurs fictifs (A, B, C). Chaque flux est fabriqué à partir de morceaux du
+  catalogue, avec du bruit et un filtre téléphone.
+- TraceSon analyse chaque flux par tranches de 30 secondes et affiche les détections au fur
+  et à mesure. L'analyse est réelle, les flux ne le sont pas : aucun flux de radio ou de
+  télévision n'est écouté.
+- Rien n'est ajouté à la traçabilité. En fin d'écoute, l'outil compare avec ce qui avait été
+  diffusé (morceaux retrouvés, fausses détections).
+- Il faut au moins 2 morceaux dans le catalogue.
+
+RADIOS EN LIGNE
+---------------
+Surveillance > "Radios en ligne" (demande internet ET le serveur local lancé avec lancer.sh).
+- L'annuaire radios.json réunit des radios de plusieurs annuaires publics et des radios historiques
+  de TraceSon. Chaque fiche affiche sa provenance. La couverture et les limites des sources sont
+  documentées dans RADIOS_SOURCES.md ; l'annuaire n'est pas exhaustif.
+- Le bouton "Écouter" lit aussi les flux HLS quand le navigateur les prend en charge. Les playlists
+  HLS sont relayées par TraceSon ; la lecture peut échouer si la radio ou le navigateur n'est pas compatible.
+- Choisissez jusqu'à 3 radios à surveiller parmi les flux audio directs. La détection et la vérification
+  automatique ne prennent pas encore en charge les radios HLS.
+- Le serveur lit chaque flux direct par tranches de 20 ou 30 secondes et les envoie au navigateur,
+  qui les compare au catalogue. Le contrôle audio vérifie le flux au moment même ; il peut tomber ensuite.
+- Seules les radios de radios.json sont accessibles : aucune adresse libre n'est acceptée.
+- Les détections sont ajoutées à la traçabilité (une ligne par tranche), non vérifiées tant
+  qu'un agent ne les a pas confirmées. Une œuvre qui dure plus d'une tranche peut donc compter
+  deux fois : c'est une limite connue.
+- "Rien du catalogue" est le résultat normal pour la plupart des radios.
+
+LECTURE DES MORCEAUX
+--------------------
+Une barre "Lecture en cours" reste en bas de l'écran tant qu'un morceau joue, quelle que soit
+la page : bouton pause et bouton arrêt. La touche Échap arrête aussi la lecture.
+
+SURVEILLANCE : QUATRE ONGLETS
+-----------------------------
+Enregistrements (fichiers, micro), Radio simulée, Direct simulé, Radios en ligne.
+Chaque onglet garde son résultat quand on change d'onglet ou qu'on quitte la page Surveillance.
+Les résultats sont perdus si la page est rechargée (les détections ajoutées à la traçabilité,
+elles, sont conservées). Un point rose sur un onglet signale qu'une écoute y est en cours.
+La radio simulée utilise 8 morceaux au plus du catalogue, pour que la page reste fluide.
+
+ARRÊTER OU RELANCER LE SERVEUR
+------------------------------
+./arreter.sh   coupe le serveur TraceSon s'il tourne déjà (autre terminal oublié, ancienne version).
+               Il ne coupe que serveur.py, jamais un autre programme qui utiliserait le port.
+./relancer.sh  arrête puis relance (à utiliser après une mise à jour).
+Un autre port : ./arreter.sh 8790
+
+RADIOS EN LIGNE : ÉCOUTER ET GAGNER DU TEMPS
+--------------------------------------------
+- Bouton "Écouter" sur chaque radio (liste et cartes) : le serveur relaie le flux, vous entendez ce
+  que TraceSon reçoit. Une barre en bas ("Radio en direct") permet de l'arrêter. Une seule radio
+  s'écoute à la fois ; lancer un morceau la coupe. Trois écoutes au plus en même temps côté serveur.
+- Le son est envoyé au fur et à mesure : chaque carte montre "Réception : n s sur 20".
+- La première tranche dure 10 secondes, pour avoir un premier résultat en une douzaine de secondes ;
+  les suivantes sont demandées pendant que la précédente est analysée (peu de trous entre tranches).
+- "Vérifier les flux" s'arrête dès que la radio a envoyé assez de son, et traite jusqu'à 6 radios à la fois (40 radios maximum par recherche).
+
+DROITS ET CRÉDITS : RETIRÉS DE L'INTERFACE
+------------------------------------------
+TraceSon sert à DÉTECTER les œuvres. La gestion des droits (qui touche quoi, parts, statut de
+dossier validé, import ou export de crédits) revient à l'organisme qui utilise TraceSon.
+- La fiche d'un morceau a trois onglets : Similaires (ressemblances et versions), Infos, Historique.
+- Le catalogue ne signale que les ressemblances à vérifier. Le dépôt d'un artiste a trois étapes.
+- Les rapports (écran, CSV, PDF de traçabilité) listent les détections, sans colonne de droits.
+- Les crédits déjà saisis dans un navigateur ne sont pas effacés, ils ne sont simplement plus affichés.
+Une sauvegarde de la version précédente existe : voir le dossier de travail de la session.
+
+DIRECT SIMULÉ : VITESSE
+-----------------------
+Le choix "Vitesse" (×1 temps réel, ×6 par défaut, ×30) règle le rythme du flux simulé. Les tranches
+de 10 secondes arrivent à ce rythme : les diffusions apparaissent au fur et à mesure, avec l'horloge
+de chaque diffuseur qui avance en continu. À ×1, les 2 min 30 de flux durent 2 min 30.
+
+TRAÇABILITÉ : UN SEUL TABLEAU
+-----------------------------
+L'écran Traçabilité, le PDF et le CSV ont le même format, une ligne par musique et par source :
+  Nom de la musique | Artiste | Source ou station | Date | Durée | Statut
+- Si la même source rejoue la même musique, la ligne existante est mise à jour : la durée s'ajoute.
+- "Source ou station" : la station saisie par l'agent, sinon le nom du fichier ou de la radio en ligne.
+- "Date" : la date de diffusion saisie, sinon le jour de l'analyse (la plus récente si plusieurs).
+- "Statut" : Confirmée (toutes les détections confirmées), En partie confirmée, ou Non vérifiée.
+- Les compteurs (diffusions retenues, œuvres, artistes, surveillances) sont supprimés. La gestion
+  des surveillances (retirer, préciser station et date) est dans "Gérer les surveillances".
+
+ARTISTES : IMPORT DEPUIS artistes.json
+--------------------------------------
+Page Artistes > "Importer artistes.json" (le bouton n'apparaît que si le fichier est dans le dossier).
+Il crée les artistes qui n'existent pas encore (même nom = pas de doublon) et rattache chaque œuvre
+du catalogue de CE navigateur à ses artistes, d'après le nom de fichier. Relancer l'import ne
+crée rien en double. Une œuvre peut avoir deux artistes : "Streeman x Karl" (fiche > Infos >
+"Avec un deuxième artiste"). Elle apparaît alors sur la page de chacun des deux.
+Les artistes fictifs de la démonstration ne sont pas touchés ; "Effacer la démonstration" (Dashboard) les retire.
+
+SIMULATIONS ET TRAÇABILITÉ
+Les simulations (radio simulée et écoute en direct) sont maintenant enregistrées dans la traçabilité.
+La source porte la mention "(simulation)" et le statut reste "Non vérifiée" tant qu'un agent ne confirme pas.
+Elles apparaissent donc dans le tableau de traçabilité et dans le PDF de l'artiste concerné.
+Pour les retirer d'un document, rejeter les détections dans "Gérer les surveillances" (elles ne figurent alors plus dans les PDF).
+
+RECONNAISSANCE AUTOMATIQUE
+TraceSon retient chaque détection tout seul : aucun agent n'a besoin de confirmer avant qu'elle compte.
+Statut dans la traçabilité et dans les PDF : "Reconnue" (automatique) ; "Contrôlée" si un agent a écouté et validé le passage.
+Un agent peut écarter une détection fausse : elle n'est plus comptée.
